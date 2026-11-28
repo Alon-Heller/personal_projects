@@ -1,0 +1,416 @@
+{
+  "lessons": [
+    {
+      "id": "salt-volume-knob",
+      "order": 1,
+      "title": "Salt is a volume knob, not a flavour",
+      "unit": "salt",
+      "tags": ["salt", "science", "fixing", "vegan"],
+      "updated": "2026-11-28",
+      "body": [
+        "Under-salted food rarely tastes *salty-but-not-enough*. It tastes **flat**: dull, muddy, a little bitter, as if the flavours are behind glass. That's the clue to what salt actually does.",
+        "## What's going on",
+        "Salt does two well-established things beyond tasting salty:",
+        "- **It turns bitterness down.** Sodium suppresses how strongly we perceive bitter compounds. Bitter greens, eggplant, coffee, dark chocolate and many vegetables taste noticeably sweeter and rounder with a little salt.",
+        "- **It lets other flavours come forward.** With bitterness quieter, sweetness and aroma read more clearly. A tomato tastes more like tomato.",
+        "So the useful mental model is a volume knob for the dish's own flavour. Below the right point the dish is muffled; at the right point it's vivid; past it, salt itself becomes the loudest thing.",
+        "## The right point moves",
+        "There's no fixed number, because the right amount depends on what else is in the pot. Sweet ingredients (squash, carrots, coconut milk) and starchy ones (potatoes, beans, rice) absorb a lot before they stop tasting flat. Salty ingredients you add (miso, soy sauce, olives, capers, stock cubes) count toward the total, so add those first and salt last.",
+        "## Early and late",
+        "Salt added early has time to move *into* vegetables, beans and grains, so they taste seasoned all the way through. Salt added only at the end seasons the liquid around them, and you can end up with salty broth and bland chunks. A good habit: a modest amount early, then adjust at the end after tasting.",
+        "> A rough anchor for cooking water: about 1% salt, i.e. 10 g per litre (a level tablespoon of fine salt is about 15–18 g). It tastes like mild broth, not like the sea. Seawater is around 3.5%, which is far too much."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "An under-salted dish usually doesn't taste 'not salty enough'. How does it taste instead, and why?",
+          "a": "Flat, dull, slightly bitter. Salt suppresses bitterness and lets sweetness and aroma come forward, so without enough of it the dish's own flavours are muffled."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "Why salt a soup partly at the start rather than only at the end?",
+          "a": "Early salt has time to get into the vegetables, beans and grains, so they're seasoned through. End-only salt seasons the liquid, leaving bland chunks in salty broth."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "A tomato sauce tastes slightly bitter and dull. You add a small pinch of salt and nothing else. What happens?",
+          "options": [
+            "It just tastes slightly saltier",
+            "The bitterness drops and it tastes more like tomato",
+            "Nothing noticeable; a pinch is too little to matter"
+          ],
+          "answer": 1,
+          "why": "Sodium suppresses bitterness perception, which lets the tomato's sweetness and aroma read more clearly. Near the right point, a small pinch makes a surprisingly large difference."
+        }
+      ],
+      "tryIt": "Next time something's on the stove, put two spoonfuls of it in a small bowl. Add a few grains of salt to one, stir and taste both. Keep adding a few grains until you notice the moment it goes from 'flat' to 'bright', before it tastes 'salty'."
+    },
+    {
+      "id": "salt-texture",
+      "order": 2,
+      "title": "Salt changes texture: beans, cucumbers, cabbage",
+      "unit": "salt",
+      "tags": ["salt", "science", "legumes", "salads", "vegan"],
+      "requires": ["salt-volume-knob"],
+      "updated": "2026-11-28",
+      "body": [
+        "Salt doesn't only season. Because it pulls water and swaps places with minerals, it changes how food *feels*, and you can use that on purpose.",
+        "## Drawing water out (osmosis)",
+        "Sprinkle salt on sliced cucumber, cabbage, onion or zucchini and wait 15–30 minutes: water beads up and pools. The salt draws water out of the cells, and the vegetable goes from crisp-and-watery to bendy-and-concentrated.",
+        "- **Salads:** salted, squeezed cucumbers won't flood your dressing, and they take on flavour better.",
+        "- **Slaw and quick pickles:** salted cabbage softens just enough to be pleasant raw.",
+        "- **Raw onion:** a pinch of salt plus a splash of acid softens its harsh bite in about 10 minutes.",
+        "## The bean myth",
+        "You may have heard that salting beans while soaking or cooking makes them tough. Tests by food scientists and test kitchens show the opposite. Soaking dried beans in salted water (roughly 10–15 g per litre) gives **softer, creamier skins and fewer burst beans**. Sodium swaps places with calcium and magnesium in the skins, and those minerals are what hold the skin's structure stiff.",
+        "What *does* keep beans hard: **acid** (tomatoes, vinegar, wine) and **hard water**, both of which firm up the structure, plus very old beans. That's why tomatoes usually go in once beans are already tender. You'll meet this again in the legumes lessons.",
+        "## Eggplant",
+        "The classic advice to salt eggplant 'to remove bitterness' matters less with modern varieties, which are much less bitter. Salting still helps in a different way: it collapses the spongy flesh so it soaks up less oil when fried. Opinions differ on whether it's worth the time; for roasting it's usually skippable."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "Why do salted cucumbers make a better salad than unsalted ones?",
+          "a": "Salt draws water out of them (osmosis), so they don't water down the dressing, and they become more concentrated and better at taking on flavour."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "What actually keeps dried beans from softening, if not salt?",
+          "a": "Acid (tomatoes, vinegar, wine), hard water, and old beans. Salt in the soaking water actually makes the skins softer."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "You soak one batch of chickpeas overnight in plain water and another in lightly salted water, then cook them the same way. How do the salted ones compare?",
+          "options": [
+            "Tougher skins, take longer to cook",
+            "Softer, creamier skins and fewer burst ones",
+            "No difference at all"
+          ],
+          "answer": 1,
+          "why": "Sodium replaces some of the calcium and magnesium that stiffen the skins, so the skins soften more evenly and the beans are less likely to blow out. They're also seasoned through."
+        }
+      ],
+      "tryIt": "If you're making a salad with cucumber this week, salt half the slices for 15 minutes, squeeze them gently, and compare them with the unsalted half in the finished salad."
+    },
+    {
+      "id": "acid-brightness",
+      "order": 3,
+      "title": "Acid: the brightness at the end",
+      "unit": "acid",
+      "tags": ["acid", "fixing", "soups", "vegan"],
+      "updated": "2026-11-28",
+      "body": [
+        "You've salted a lentil soup properly and it still tastes heavy, like something is missing. That missing thing is very often **acid**. If salt is a volume knob, acid is more like turning on a light: it makes a dish taste fresher, lighter and more defined.",
+        "## What acid does",
+        "- **Cuts richness.** Acid makes fat and starch feel less heavy, which is why rich, creamy or oily dishes benefit most.",
+        "- **Sharpens edges.** It makes flavours seem more distinct. Some research suggests acid can also make a dish taste a little more seasoned, though the effect varies.",
+        "- **Balances sweetness.** Sweet vegetables (squash, carrots, roasted peppers) often taste cloying until they get some acid.",
+        "## Finishing acid vs cooking acid",
+        "Acid added early cooks into the background: tomatoes or wine simmered for an hour become part of the dish's base. Acid added **at the end, off the heat** stays bright and keeps its aroma. Lemon juice in particular loses its fresh smell when boiled. Many dishes want both: tomatoes in the pot, and a squeeze of lemon just before serving.",
+        "## A pantry of acids",
+        "Different acids bring different flavours along with the sourness, so you can pick one to suit the dish:",
+        "- **Citrus** (lemon, lime): fresh and aromatic. Lime suits chilli, coconut and herbs.",
+        "- **Vinegars:** wine vinegar is sharp, rice vinegar is mild, sherry and balsamic are rounder and a little sweet, apple cider is fruity.",
+        "- **Others:** yogurt, pickle brine, sumac (lemony, dry), tamarind (sour-fruity), pomegranate molasses (sweet-sour), amchur (dried mango).",
+        "Add acid in small amounts and taste. A teaspoon of lemon in a pot of soup is often enough to notice."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "A properly salted dish still tastes heavy and dull. What's the first thing to try, and when do you add it?",
+          "a": "A little acid (lemon, vinegar), added at the end and off the heat so it stays bright."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "Why add lemon juice at the end rather than simmering it in?",
+          "a": "Its fresh aroma fades with heat. Added at the end it stays bright; simmered, it becomes a flat background sourness."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "A creamy roasted butternut squash soup tastes rich but a bit cloying. You stir in a teaspoon of lemon juice. What changes most?",
+          "options": [
+            "It tastes noticeably sour",
+            "It tastes lighter and less sweet, and the squash flavour is clearer",
+            "It tastes saltier, nothing else"
+          ],
+          "answer": 1,
+          "why": "A small amount of acid balances the sweetness and cuts the heaviness of the fat and starch. At that dose you usually don't notice sourness itself, just a fresher, more defined soup."
+        },
+        {
+          "id": "p2",
+          "type": "predict",
+          "q": "You add canned tomatoes to dried chickpeas at the very start of cooking instead of after they're tender. What happens?",
+          "options": [
+            "They cook faster",
+            "No real difference",
+            "They take much longer to soften, and may stay firm"
+          ],
+          "answer": 2,
+          "why": "Acid firms up the structure that softens as legumes cook, so the chickpeas take much longer and can stay stubbornly firm. Add acidic ingredients once they're already tender."
+        }
+      ],
+      "tryIt": "Next soup or stew you make: when you think it's done, put a ladleful in a bowl and add a few drops of lemon or vinegar to just that bowl. Taste it next to the pot."
+    },
+    {
+      "id": "fat-carrier",
+      "order": 4,
+      "title": "Fat carries flavour and softens edges",
+      "unit": "fat",
+      "tags": ["fat", "science", "fixing", "vegan"],
+      "updated": "2026-11-28",
+      "body": [
+        "Fat is the third basic dial after salt and acid, and the one vegan cooking most often gets wrong in the 'too little' direction. A low-fat dish can be well-seasoned and still taste thin and short.",
+        "## What fat does",
+        "- **Carries aroma.** Many flavour compounds in garlic, spices, herbs and chillies dissolve in fat much better than in water. Cooking them in oil pulls those flavours out and spreads them through the dish. (You'll see this in action when we bloom spices.)",
+        "- **Makes flavour last.** Fat coats the mouth, so flavour lingers instead of vanishing after you swallow.",
+        "- **Softens harsh edges.** Fat rounds off sharp acid, bitterness and chilli heat. That's why a dressing with too much vinegar is fixed with oil, and why yogurt or coconut milk tames a fiery curry.",
+        "- **Gives body.** It makes food feel rich and satisfying rather than watery.",
+        "## Cooking fat vs finishing fat",
+        "As with acid, timing matters. Fat used for **cooking** (oil for sautéing onions) builds the base. Fat added **at the end** stays fresh and is tasted directly: a thread of good olive oil on soup, a spoon of tahini over roasted vegetables, a little toasted sesame oil on noodles. Good-tasting oils are worth saving for finishing, where you actually taste them.",
+        "## Vegan fats worth knowing",
+        "Olive oil (fruity, peppery), toasted sesame oil (strong, use drops), coconut milk (sweet, rich), tahini and nut butters (rich, nutty, also thicken), avocado, and blended cashews (neutral creaminess)."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "Why cook garlic and spices in oil rather than adding them straight to water or broth?",
+          "a": "Many of their flavour compounds dissolve in fat far better than in water, so oil draws the flavour out and spreads it through the dish."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "What's the difference between cooking fat and finishing fat?",
+          "a": "Cooking fat builds the base and carries flavours in. Finishing fat goes on at the end, stays fresh, and is tasted directly, so that's where good oils, tahini etc. shine."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "Your vinaigrette is too sharp. Which single change fixes it most directly?",
+          "options": [
+            "Add more salt",
+            "Add more oil",
+            "Add more mustard"
+          ],
+          "answer": 1,
+          "why": "Fat softens the perception of acid. More oil shifts the ratio back toward balance. Salt can make it seem more seasoned but won't tame the sharpness much, and mustard adds bite of its own."
+        }
+      ],
+      "tryIt": "Next time you serve a soup or a bowl of beans, taste a spoonful plain, then drizzle a little good olive oil over one part and taste again. Notice whether the flavour lingers longer."
+    },
+    {
+      "id": "fixing-tasting-loop",
+      "order": 5,
+      "title": "The tasting loop: name what's missing",
+      "unit": "fixing",
+      "tags": ["fixing", "structure", "vegan"],
+      "requires": ["salt-volume-knob", "acid-brightness", "fat-carrier"],
+      "updated": "2026-11-28",
+      "body": [
+        "Recipes say 'season to taste', which is useless unless you know what you're tasting *for*. Here's a loop that turns 'something's off' into a specific fix.",
+        "## The loop",
+        "Take a spoonful, let it cool a little (very hot food hides flavour), and ask these questions **in this order**:",
+        "- **Salt:** is it flat and muffled? Add salt first. It's the most common problem, and fixing it changes how everything else tastes.",
+        "- **Acid:** is it heavy, dull, or too sweet? Add a little acid.",
+        "- **Fat:** is it thin, harsh, or does flavour vanish quickly? Add fat, often as a finishing drizzle.",
+        "- **Sweet:** is it too sharp, bitter or harsh after the above? A pinch of sugar, a little honey, or a sweet ingredient (roasted onion, tomato paste) rounds it.",
+        "- **Umami / depth:** is it fine but shallow, missing a savoury backbone? (Next lesson.)",
+        "- **Heat and texture:** is it all one note? Chilli, black pepper, something crunchy or fresh on top.",
+        "## Rules that keep it working",
+        "- **One change at a time**, then taste again. Two changes at once and you don't know what helped.",
+        "- **Test in a spoon first.** Put a little in a bowl, try your fix there. If it works, scale it up to the pot.",
+        "- **Small amounts.** You can always add more.",
+        "## When it's too much",
+        "- **Too salty:** the only real fix is more of everything else: more unsalted liquid, beans, vegetables. Acid and fat can make it *seem* less salty. (The 'add a potato to absorb salt' trick is mostly a myth: the potato soaks up salty liquid but barely changes the saltiness of what's left.)",
+        "- **Too sour:** fat, a little sweetness, or dilution.",
+        "- **Too spicy-hot:** fat or dairy-style richness (coconut milk, yogurt, tahini), sweetness, more bulk."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "In the tasting loop, which dial do you check first, and why that one?",
+          "a": "Salt. It's the most common problem, and correcting it changes how acid, sweetness and bitterness come across, so fixing anything else first can mislead you."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "Why test a fix in a spoonful or small bowl before changing the pot?",
+          "a": "You can't take an addition back out. Testing a small portion shows whether the fix works without risking the whole dish."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "A soup is clearly too salty. You drop in a peeled raw potato and simmer it for 20 minutes, then remove it. How salty is the soup now?",
+          "options": [
+            "Noticeably less salty: the potato absorbed the salt",
+            "About the same: the concentration barely changes",
+            "Saltier, because some liquid evaporated"
+          ],
+          "answer": 1,
+          "why": "The potato absorbs some salty liquid, but the remaining liquid is just as concentrated. Tests show little difference. (Some evaporation does happen, so it can even get slightly saltier.) The real fix is dilution: add more unsalted base."
+        }
+      ],
+      "tryIt": "Next time you cook anything with a sauce or broth, run the loop out loud before serving: salt, acid, fat, sweet, depth, heat/texture. Make at most one change and note which one it was."
+    },
+    {
+      "id": "umami-vegan-depth",
+      "order": 6,
+      "title": "Umami for plant-based cooking",
+      "unit": "umami",
+      "tags": ["umami", "science", "vegan", "soups"],
+      "updated": "2026-11-28",
+      "body": [
+        "Umami is the savoury, mouth-filling taste of broth, aged cheese and soy sauce. It's a basic taste with its own receptors, triggered mainly by **glutamate**. Meat dishes get a lot of it for free. Vegan cooking has to build it on purpose, and when it's missing a dish tastes correct but hollow.",
+        "## The plant umami pantry",
+        "- **Fermented:** miso, soy sauce or tamari, doenjang, fermented black beans, kimchi.",
+        "- **Concentrated:** tomato paste (especially fried until rust-coloured), sun-dried tomatoes, roasted or caramelised onions.",
+        "- **Fungi and sea:** dried shiitake and other mushrooms, kombu and other seaweeds.",
+        "- **Others:** nutritional yeast, Marmite or other yeast extract, ripe tomatoes, walnuts, and MSG itself.",
+        "A spoonful of miso or a few drops of soy sauce in a soup, stew or dressing rarely makes it taste Japanese; it just makes it taste more complete. Remember they're salty, so add them before your final salt adjustment.",
+        "## The synergy trick",
+        "Glutamate gets dramatically stronger when combined with a second group of compounds called **nucleotides** (mainly inosinate and guanylate). Together they amplify each other far beyond what either does alone. This is one of the best-established findings in taste science, and it's why Japanese dashi pairs kombu (glutamate) with dried fish or, in the vegan version, **dried shiitake** (guanylate).",
+        "So for real depth, combine a glutamate source (kombu, tomato, miso, soy) with dried mushrooms. A tomato stew with a couple of soaked dried shiitake blended in, or a broth of kombu plus shiitake soaking liquid, tastes much richer than either alone.",
+        "> On MSG: controlled studies have not found that normal culinary amounts cause the symptoms once blamed on it. It's simply concentrated glutamate, the same compound found in tomatoes and miso."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "A vegan stew is well salted and bright but tastes hollow. Name three ingredients you could reach for.",
+          "a": "Any umami source, e.g. miso, soy sauce, tomato paste fried until rust-coloured, dried shiitake, kombu, nutritional yeast, MSG."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "What is umami synergy, and what's a vegan way to use it?",
+          "a": "Glutamate and nucleotides amplify each other far beyond their separate effects. Combine a glutamate source (kombu, tomato, miso, soy) with dried shiitake, which is rich in guanylate."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "You make three broths: kombu alone, dried shiitake alone, and kombu plus shiitake (same total amount). How does the combined one taste?",
+          "options": [
+            "About halfway between the two",
+            "Much more savoury than either one alone",
+            "Muddled; the flavours cancel out"
+          ],
+          "answer": 1,
+          "why": "Kombu provides glutamate and shiitake provides guanylate. Together they produce a much stronger umami effect than either alone: the classic synergy behind dashi."
+        }
+      ],
+      "tryIt": "Next time you make a soup, stew or tomato sauce, add one teaspoon of miso or a few drops of soy sauce to one serving only (dissolve the miso in a little broth first). Taste it next to the pot."
+    },
+    {
+      "id": "heat-browning",
+      "order": 7,
+      "title": "Browning: why dry and hot beats wet and crowded",
+      "unit": "heat",
+      "tags": ["heat", "science", "vegetables", "technique", "vegan"],
+      "updated": "2026-11-28",
+      "body": [
+        "Browned food tastes like more than the sum of its ingredients: toasty, nutty, roasted, savoury. That flavour comes from chemistry that only happens under specific conditions, and most browning failures come from one thing: **water**.",
+        "## Two kinds of browning",
+        "- **The Maillard reaction:** sugars and proteins (amino acids) react to create hundreds of new flavour and colour compounds. It's behind toast, roasted vegetables, seared tofu and browned mushrooms. It speeds up a lot above about 140 °C.",
+        "- **Caramelisation:** sugars alone breaking down at higher temperatures (roughly 160 °C and up for table sugar), giving sweet, slightly bitter, butterscotch notes.",
+        "Most 'caramelised' vegetables, including caramelised onions, actually get their colour from both at once.",
+        "## The water ceiling",
+        "Water can't get hotter than 100 °C at normal pressure. While a food's surface is wet, the water keeps it at around that temperature, too cool for real browning. Browning only takes off once the surface dries. So:",
+        "- **Dry the food.** Pat tofu, washed vegetables and fish dry.",
+        "- **Don't crowd the pan.** Packed food releases moisture faster than it can evaporate, so it steams in its own juice and turns grey. Leave space, or cook in batches.",
+        "- **Get the pan hot first,** with enough oil to coat it.",
+        "- **Leave it alone.** Moving food constantly stops any one surface from getting hot enough.",
+        "## Mushrooms are the exception that proves the rule",
+        "Mushrooms are mostly water. In a crowded pan they release a puddle and stew. Keep cooking and the water evaporates, and *then* they brown beautifully. Either give them space from the start, or be patient through the wet stage."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "Why won't wet food brown until it dries?",
+          "a": "Water can't go above 100 °C, so a wet surface stays near that temperature, too cool for meaningful Maillard browning (which speeds up above about 140 °C)."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "Name three habits that help vegetables or tofu brown well.",
+          "a": "Dry the surface, don't crowd the pan (or cook in batches), preheat the pan with enough oil, and leave the food alone long enough to colour."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "You pile a full box of sliced mushrooms into a medium pan on medium heat. What happens over the first 5–10 minutes?",
+          "options": [
+            "They brown quickly because mushrooms have little water",
+            "They release liquid and stew, pale and soft, before any browning",
+            "They burn on the bottom while the top stays raw"
+          ],
+          "answer": 1,
+          "why": "Mushrooms are around 90% water. A crowded pan can't evaporate their liquid fast enough, so they simmer in it at about 100 °C. Browning only starts once the liquid has cooked off."
+        }
+      ],
+      "tryIt": "Next time you pan-fry vegetables, put half in a crowded heap on one side of the pan and spread the other half out in one layer. Compare colour and taste after the same time."
+    },
+    {
+      "id": "soup-skeleton",
+      "order": 8,
+      "title": "The soup skeleton",
+      "unit": "soup-stew",
+      "tags": ["soups", "structure", "vegan"],
+      "requires": ["salt-volume-knob", "acid-brightness", "fat-carrier"],
+      "updated": "2026-11-28",
+      "body": [
+        "Almost every soup you've ever made follows the same six steps. Once you see the skeleton, a recipe becomes a list of choices for each step, and you can make up your own.",
+        "## The six steps",
+        "- **1. Fat:** a few tablespoons of oil (or coconut oil, or a little butter if you like).",
+        "- **2. Aromatics:** onion is the default, plus some of garlic, celery, carrot, leek, ginger, chilli. Cook gently with a pinch of salt until soft and sweet (about 8–10 minutes); take them further toward brown for a deeper soup.",
+        "- **3. Spices and pastes:** ground spices, tomato paste, curry paste, miso goes later (it doesn't like boiling). Fry these in the fat for a minute until fragrant.",
+        "- **4. Body:** the main ingredients: vegetables, lentils, beans, grains. Add the slowest-cooking first.",
+        "- **5. Liquid and simmer:** water or stock to cover, season with some salt, simmer until everything's tender.",
+        "- **6. Finish:** taste and adjust (the tasting loop), then add something fresh: acid, finishing fat, herbs, something crunchy.",
+        "## Ratios that keep you in range",
+        "- **Aromatics:** about one medium onion per litre of finished soup, give or take.",
+        "- **Liquid for a blended soup:** cover the vegetables by about 2 cm. You can always thin it later; thickening is harder.",
+        "- **Lentils:** red lentils roughly 1 part to 4 parts liquid for a thick soup; they collapse completely.",
+        "## Changing one choice per step",
+        "Swap the choice at each step and you have a different soup with the same skeleton: olive oil + onion and fennel + smoked paprika + white beans and tomato + stock + lemon and parsley. Or coconut oil + onion, ginger and chilli + curry paste + squash and red lentils + coconut milk and water + lime and coriander.",
+        "> Food safety: cool leftover soup quickly (spread it into shallow containers), refrigerate within about 2 hours, eat within 3–4 days, and reheat until it's steaming hot throughout."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "List the six steps of the soup skeleton.",
+          "a": "Fat → aromatics → spices and pastes → body (main ingredients) → liquid and simmer → finish (taste, then something fresh)."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "For a blended soup, how much liquid do you start with, and why not more?",
+          "a": "Just enough to cover the vegetables by about 2 cm. You can easily thin a thick soup, but thickening a watery one is much harder."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "You blend a carrot soup and it comes out thin and watery. Which fix keeps the flavour best?",
+          "options": [
+            "Stir in flour straight from the bag",
+            "Simmer it uncovered to reduce, or blend in some cooked white beans or potato",
+            "Add more carrots raw and blend again"
+          ],
+          "answer": 1,
+          "why": "Reducing concentrates the flavour, and blending in a cooked starchy ingredient adds body without raw taste. Raw flour clumps and tastes floury unless cooked in fat first, and raw carrot stays gritty and grassy."
+        }
+      ],
+      "tryIt": "Next soup you make, jot down what you chose for each of the six steps. If you try it, add a note with one thing you'd change next time."
+    }
+  ]
+}
