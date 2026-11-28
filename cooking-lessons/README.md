@@ -28,7 +28,11 @@ Then open <http://localhost:8000/cooking-lessons/>.
 | `js/storage.js` | The only code that reads/writes localStorage. Records have `id`, `createdAt`, `updatedAt`; deletes are tombstones. Swap or wrap this for sync. |
 | `js/lessons.js` | Loads and validates lessons; parses lessons pasted back from Claude. No DOM. |
 | `js/util.js` | Shared helpers, app name, lesson body rendering. |
+| `js/model.js` | Spaced repetition (Leitner boxes) and which lesson comes next. No DOM. |
 | `js/app.js` | Screens and taps. |
+| `CONTENT_GUIDE.md` | How lessons are written. Read before adding lessons. |
+| `tools/check-lessons.js` | Validates lesson files with the app's own validator. |
+| `tools/lint-lessons.js` | Checks the mechanical rules of the content guide. |
 
 ## Lesson format
 
