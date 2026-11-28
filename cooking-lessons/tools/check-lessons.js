@@ -44,7 +44,9 @@ for (const { raw, file } of all) {
   (raw.requires || []).forEach((r) => {
     if (!ids.has(r)) { console.log(`✗ ${file} ${raw.id}: requires unknown lesson "${r}"`); problems++; }
   });
-  const words = [...(raw.body || []), raw.tryIt || ''].join(' ').split(/\s+/).length;
+  const main = (raw.body || []).filter((b) => typeof b === 'string');
+  const deep = (raw.body || []).filter((b) => b && b.deeper).flatMap((b) => b.body);
+  const words = [...main, raw.tryIt || ''].join(' ').split(/\s+/).length + (deep.length ? '+' + deep.join(' ').split(/\s+/).length : '');
   console.log(`  ${String(raw.order ?? '-').padStart(2)} ${String(raw.unit).padEnd(15)} ${String(words).padStart(4)}w ${(raw.cards || []).length}c ${raw.stretch ? '★' : ' '}${raw.gathering ? 'G' : ' '} ${raw.id}`);
 }
 console.log(problems ? `${problems} problem(s)` : `OK: ${all.length} lessons`);

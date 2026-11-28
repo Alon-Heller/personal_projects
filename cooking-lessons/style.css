@@ -356,3 +356,26 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; letter-spacing: -0.005
 .check { color: var(--olive); font-weight: 700; margin-right: 8px; }
 .lesson-row.learned .lr-title { color: var(--muted); }
 .stars { color: var(--saffron); letter-spacing: 1px; font-size: 0.75rem; }
+
+/* ---------- Go deeper (closed by default) ---------- */
+
+.deeper {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.deeper summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 16px;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--plum);
+}
+.deeper summary::-webkit-details-marker { display: none; }
+.deeper summary::before { content: '＋ '; font-style: normal; }
+.deeper[open] summary::before { content: '－ '; }
+.deeper summary:hover { color: var(--terracotta); }
+.deeper-body { padding: 0 16px 6px; border-top: 1px dashed var(--line); }
+.deeper-body p, .deeper-body li { font-size: 0.95rem; }

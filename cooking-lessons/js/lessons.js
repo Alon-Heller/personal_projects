@@ -11,7 +11,8 @@
 //   stretch   boolean (optional): outside the comfort zone
 //   gathering boolean (optional): dessert or baking for friends
 //   updated   "YYYY-MM-DD" (optional): last time the lesson's content changed
-//   body      [string] blocks: "## heading", "- bullet", "> callout", or a paragraph
+//   body      blocks: "## heading", "- bullet", "> callout", a paragraph, or a
+//             closed-by-default { "deeper": "But how…?", "body": [strings] }
 //   cards     [ recall | predict ], at least one
 //     recall:  { id, type: "recall",  q, a }
 //     predict: { id, type: "predict", q, options: [2–4 strings], answer: index, why }
@@ -51,8 +52,12 @@
     // Body: a list of blocks, or (leniently) one string split on blank lines.
     let body = l.body;
     if (isStr(body)) body = body.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
-    if (!Array.isArray(body) || body.length === 0 || !body.every((b) => typeof b === 'string')) {
-      err('"body" should be a list of paragraphs (strings).');
+    // A body block is a string, or a "go deeper" section:
+    // { "deeper": "But how…?", "body": [strings] } (one level, no nesting).
+    const isDeeper = (b) =>
+      b && typeof b === 'object' && isStr(b.deeper) && Array.isArray(b.body) && b.body.length > 0 && b.body.every((x) => typeof x === 'string');
+    if (!Array.isArray(body) || body.length === 0 || !body.every((b) => typeof b === 'string' || isDeeper(b))) {
+      err('"body" should be a list of paragraphs (strings), or "go deeper" sections like { "deeper": "But how…?", "body": ["…"] }.');
       body = [];
     }
 

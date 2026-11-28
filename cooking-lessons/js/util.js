@@ -54,15 +54,22 @@
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em>$1</em>');
 
-  // A lesson body is an array of blocks (strings):
+  // A lesson body is an array of blocks:
   //   "## Heading"      -> subheading
   //   "- item"          -> bullet (consecutive bullets form one list)
   //   "> note"          -> callout
   //   anything else     -> paragraph
+  //   { "deeper": "But how…?", "body": [ …string blocks… ] }
+  //                     -> a "go deeper" section, closed until opened
   CL.renderBody = (blocks) => {
     let html = '';
     let inList = false;
     for (const raw of blocks) {
+      if (raw && typeof raw === 'object') {
+        if (inList) { html += '</ul>'; inList = false; }
+        html += `<details class="deeper"><summary>${CL.inline(raw.deeper)}</summary><div class="deeper-body">${CL.renderBody(raw.body)}</div></details>`;
+        continue;
+      }
       const b = String(raw).trim();
       const isItem = b.startsWith('- ');
       if (inList && !isItem) { html += '</ul>'; inList = false; }
@@ -81,9 +88,10 @@
     return html;
   };
 
-  // Rough reading time in whole minutes (about 200 words a minute).
+  // Rough reading time in whole minutes (about 200 words a minute), not
+  // counting the optional "go deeper" sections.
   CL.readMinutes = (lesson) => {
-    const text = [...lesson.body, lesson.tryIt || ''].join(' ');
+    const text = [...lesson.body.filter((b) => typeof b === 'string'), lesson.tryIt || ''].join(' ');
     return Math.max(1, Math.round(text.split(/\s+/).length / 200));
   };
 })();

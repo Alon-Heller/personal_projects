@@ -47,7 +47,8 @@ Then open <http://localhost:8000/cooking-lessons/>.
     "A paragraph with **bold** and *italic*.",
     "## A subheading",
     "- a bullet (consecutive bullets form one list)",
-    "> a callout, e.g. food safety or a debated point"
+    "> a callout, e.g. food safety or a debated point",
+    { "deeper": "But how…?", "body": ["A go-deeper section, closed until opened."] }
   ],
   "cards": [
     { "id": "r1", "type": "recall", "q": "Question?", "a": "Answer." },

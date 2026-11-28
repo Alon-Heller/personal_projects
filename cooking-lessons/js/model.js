@@ -50,14 +50,14 @@
     });
   }
 
-  // Cards due today or earlier whose lesson still exists, most overdue first,
-  // then lowest box (the shakiest) first.
+  // Cards due today or earlier that still exist in the bank (lessons get
+  // rewritten and cards retired), most overdue first, then lowest box first.
   function dueCards(lessons) {
     const today = CL.dayKey();
-    const known = new Set(lessons.map((l) => l.id));
+    const live = new Set(lessons.flatMap((l) => l.cards.map((c) => cardKey(l.id, c.id))));
     return store
       .list('cards')
-      .filter((c) => c.due <= today && known.has(c.lessonId))
+      .filter((c) => c.due <= today && live.has(c.id))
       .sort((a, b) => a.due.localeCompare(b.due) || a.box - b.box);
   }
 
