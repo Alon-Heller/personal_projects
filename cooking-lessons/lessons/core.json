@@ -1,6 +1,96 @@
 {
   "lessons": [
     {
+      "id": "flavour-what-is",
+      "order": 0,
+      "title": "What a flavour is, physically",
+      "unit": "foundations",
+      "tags": [
+        "science",
+        "fixing",
+        "aromatics",
+        "vegan"
+      ],
+      "updated": "2026-11-29",
+      "body": [
+        "When a soup 'tastes of cumin', your tongue has almost nothing to do with it. 'Flavour' is three separate senses (taste, smell, and touch-and-pain) that your brain fuses into one experience and files under 'mouth'. Knowing which sense is doing the work tells you which fix will help.",
+        "## 1. Taste is five channels; most of flavour is smell",
+        "**Step 1:** the tongue's taste cells report only a few things: salty, sour, sweet, bitter and umami. (Fat and a few others are candidates; the evidence is still debated.) Each channel detects a kind of molecule: sodium ions, hydrogen ions, sugars, a broad 'possible poison' alarm, and glutamate.",
+        "**Step 2:** your nose has around 400 kinds of smell receptor, and they work in combinations, so they can tell apart an enormous range of molecules. Smell reaches them two ways: sniffing from the outside, and **from the back of the mouth**: as you chew and breathe out, molecules drift up behind the palate into the nose.",
+        "**Step 3:** the brain doesn't tell you about that second route. It attributes those smells to the mouth, so they feel like taste.",
+        "**Together:** cumin, garlic, toast, strawberry, basil, smoke: none of these are tastes. They're smells experienced in your mouth. Pinch your nose while chewing a strawberry and it's just sweet and sour; let go and the 'strawberry' switches on.",
+        "**So:** two different kinds of 'something's wrong'. A dish that's **flat or harsh** has a taste problem: fix it with salt, acid, sweetness or umami. A dish that's **boring or one-dimensional** usually has a smell problem: fix it with aroma, such as fresh herbs, citrus zest, toasted spices or a fragrant oil. This is also why a cold makes food taste of nothing: the taste channels still work, but the smell route is blocked.",
+        {
+          "deeper": "How can 400 receptor types tell apart thousands of smells?",
+          "body": [
+            "Each smell receptor responds to a range of molecules, and each molecule activates several receptors, more strongly for some than others. So a smell isn't recorded by one receptor but as a *pattern* across many, like a chord rather than a single note.",
+            "The number of possible patterns across 400 receptor types is astronomically larger than 400, which is how a fairly small set of receptors can distinguish so many smells. (How many we can actually tell apart is disputed; estimates range from thousands to far more.)",
+            "Most food aromas are mixtures of dozens to hundreds of molecules, and the brain reads the whole pattern as one thing: 'coffee', not 'two hundred compounds'. That's also why a few molecules can carry a smell's identity: much of 'cucumber' or 'mushroom' comes down to a handful of key compounds."
+          ]
+        },
+        "## 2. To be smelled, a molecule has to fly, and that sets the rules for cooking aromatics",
+        "**Step 1:** a molecule can only reach your nose if it evaporates at mouth temperature. Aroma molecules are therefore small and light, and most of them are not very attracted to water.",
+        "**Step 2:** those same properties mean they escape from a hot pot easily, and dissolve better in fat than in water (the fat lesson builds on this).",
+        "**Together:** heat is double-edged. It helps release aromas and creates new ones (browning, blooming spices), but it also drives volatile aromas off into the air. **When your kitchen smells wonderful, part of that flavour is leaving the pot.**",
+        "**So:** layer aromatics. Use cooked aromatics early for depth, plus a fresh aromatic at the end for brightness: chopped herbs, zest, grated raw garlic or ginger, a spoon of spiced oil. A long-simmered dish that tastes dull often needs exactly this. Temperature matters too: cold food releases fewer aroma molecules (and seems less sweet), so taste and adjust cold dishes like gazpacho or salads **after** chilling, and season them more boldly than you would a hot dish.",
+        "## 3. Chilli, pepper and mint aren't tastes; they're touch and pain",
+        "**Step 1:** a separate nerve carries touch, temperature and pain from the mouth and nose, separate from the taste nerves. Some food molecules switch on its receptors directly:",
+        "- **Capsaicin** (chilli) triggers the receptor that normally fires at painfully hot temperatures, above about 43 °C. Chilli literally signals 'burning'.",
+        "- **Menthol** (mint) triggers the cold receptor, so mint feels cool without being cold.",
+        "- **Mustard, wasabi and horseradish** release a volatile irritant that triggers a third receptor. It's volatile, so it rushes up your nose instead of staying on your tongue.",
+        "- **Sichuan pepper** makes lips buzz by switching on touch receptors; in experiments, people match the tingle to a vibration of roughly 50 per second.",
+        "**Step 2:** because chilli and real heat hit the *same* receptor, their effects add up.",
+        "**So:** the same soup tastes noticeably spicier piping hot than lukewarm, and a chilli salad served cold seems milder than its hot version. Heat also isn't a taste you can 'balance' the way you balance salt and acid. You can only dilute it, or wash capsaicin away with fat, which dissolves it. Since it builds and lingers, adding chilli at the end or at the table is easier to judge than adding it at the start.",
+        "## Using it",
+        "Before fixing a dish, ask which sense is complaining. Flat, harsh, too sour or too bitter: **taste**, so go to the tasting loop. Boring, muddy, one-note: **smell**, so add a fresh aromatic. Too hot, or not lively enough: **touch and pain**, so adjust the chilli, pepper or temperature."
+      ],
+      "cards": [
+        {
+          "id": "r1",
+          "type": "recall",
+          "q": "With your nose pinched, a strawberry tastes only sweet and sour. Where does 'strawberry' come from?",
+          "a": "Smell. Aroma molecules travel from the back of your mouth up into your nose as you chew and breathe out, and the brain attributes them to the mouth. Most of what we call flavour is this smell route."
+        },
+        {
+          "id": "r2",
+          "type": "recall",
+          "q": "A long-simmered stew is well salted and balanced but tastes dull and one-note. Which sense is the problem, and what do you add?",
+          "a": "Smell: volatile aromas have been driven off by the long cooking. Add a fresh aromatic at the end, such as herbs, citrus zest, grated garlic or ginger, or a fragrant oil."
+        },
+        {
+          "id": "r3",
+          "type": "recall",
+          "q": "What is chilli 'heat', physically?",
+          "a": "Capsaicin switching on the pain receptor that normally fires at painfully hot temperatures (above about 43 °C). It's carried by the touch-and-pain nerve, not the taste nerves, so it isn't a taste."
+        },
+        {
+          "id": "p1",
+          "type": "predict",
+          "q": "You season a gazpacho perfectly at room temperature, then chill it for three hours. How does it taste straight from the fridge?",
+          "options": [
+            "The same; seasoning doesn't change with temperature",
+            "Stronger, because flavours concentrate as it rests",
+            "Flatter and less sweet, so it needs more seasoning"
+          ],
+          "answer": 2,
+          "why": "Cold food releases fewer volatile aroma molecules, and sweetness reads weaker when cold. Season cold dishes after chilling, and more boldly than hot ones."
+        },
+        {
+          "id": "p2",
+          "type": "predict",
+          "q": "Same chilli soup, two bowls: one piping hot, one left to go lukewarm. Which tastes spicier?",
+          "options": [
+            "The piping-hot bowl",
+            "The lukewarm bowl, because the chilli has had time to infuse",
+            "No difference; the amount of capsaicin is the same"
+          ],
+          "answer": 0,
+          "why": "Capsaicin and real heat switch on the same pain receptor, so their effects add up. The hot bowl gets both signals at once."
+        }
+      ],
+      "tryIt": "Next time you eat something with a distinct flavour (a herb, fruit, spice or a toasted note), pinch your nose, chew, and notice what's left: just salty, sweet, sour, bitter or savoury. Then let go mid-chew and notice the flavour switch on."
+    },
+    {
       "id": "salt-volume-knob",
       "order": 1,
       "title": "Salt is a volume knob, not a flavour",

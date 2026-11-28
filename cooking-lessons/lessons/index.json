@@ -1,22 +1,76 @@
 {
   "about": "Lesson bank manifest. 'units' sets the order and names shown in the Library. 'files' lists the lesson files to load, in order; add a new batch by adding its file here.",
   "units": [
-    { "id": "salt", "title": "Salt" },
-    { "id": "acid", "title": "Acid" },
-    { "id": "fat", "title": "Fat and emulsions" },
-    { "id": "umami", "title": "Umami" },
-    { "id": "heat", "title": "Heat and browning" },
-    { "id": "aromatics", "title": "Aromatics and spices" },
-    { "id": "texture", "title": "Texture and contrast" },
-    { "id": "legumes-grains", "title": "Legumes and grains" },
-    { "id": "vegetables", "title": "Vegetables" },
-    { "id": "eggs", "title": "Eggs" },
-    { "id": "fish", "title": "Fish basics" },
-    { "id": "soup-stew", "title": "Soup and stew structure" },
-    { "id": "salad-dressing", "title": "Salads and dressings" },
-    { "id": "fixing", "title": "Tasting and fixing" },
-    { "id": "pantries", "title": "Global pantries" },
-    { "id": "gathering", "title": "Gathering desserts" }
+    {
+      "id": "foundations",
+      "title": "Foundations"
+    },
+    {
+      "id": "salt",
+      "title": "Salt"
+    },
+    {
+      "id": "acid",
+      "title": "Acid"
+    },
+    {
+      "id": "fat",
+      "title": "Fat and emulsions"
+    },
+    {
+      "id": "umami",
+      "title": "Umami"
+    },
+    {
+      "id": "heat",
+      "title": "Heat and browning"
+    },
+    {
+      "id": "aromatics",
+      "title": "Aromatics and spices"
+    },
+    {
+      "id": "texture",
+      "title": "Texture and contrast"
+    },
+    {
+      "id": "legumes-grains",
+      "title": "Legumes and grains"
+    },
+    {
+      "id": "vegetables",
+      "title": "Vegetables"
+    },
+    {
+      "id": "eggs",
+      "title": "Eggs"
+    },
+    {
+      "id": "fish",
+      "title": "Fish basics"
+    },
+    {
+      "id": "soup-stew",
+      "title": "Soup and stew structure"
+    },
+    {
+      "id": "salad-dressing",
+      "title": "Salads and dressings"
+    },
+    {
+      "id": "fixing",
+      "title": "Tasting and fixing"
+    },
+    {
+      "id": "pantries",
+      "title": "Global pantries"
+    },
+    {
+      "id": "gathering",
+      "title": "Gathering desserts"
+    }
   ],
-  "files": ["core.json"]
+  "files": [
+    "core.json"
+  ]
 }
