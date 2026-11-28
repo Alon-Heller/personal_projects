@@ -71,4 +71,7 @@ when in doubt, match it.
   before writing the rest.
 - **Helpers get worked examples and a review:** brief them with this guide and
   the model lesson, and review every lesson against this guide before it goes
-  into the bank. Validate with `node tools/check-lessons.js <file>`.
+  into the bank. Validate with `node tools/check-lessons.js <file>` (format),
+  then `node tools/lint-lessons.js <file>` (the mechanical parts of this
+  guide). Passing both is necessary, not sufficient: the insight test still
+  needs a person.
