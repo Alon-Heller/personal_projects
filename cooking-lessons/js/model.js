@@ -26,6 +26,16 @@
     });
   }
 
+  // Lessons get new cards over time (content updates). Enrol any card of an
+  // already-learned lesson that isn't in review yet. Safe to run on every start.
+  function syncCards(lessons) {
+    lessons.forEach((l) => {
+      const st = store.get('lessonState', l.id);
+      if (st && st.learnedAt && l.cards.some((c) => !store.get('cards', cardKey(l.id, c.id))))
+        enrolCards(l, { known: !!st.knewIt });
+    });
+  }
+
   function grade(id, gotIt) {
     const c = store.get('cards', id);
     if (!c) return null;
@@ -126,7 +136,7 @@
 
   CL.model = {
     INTERVALS, REVIEW_BATCH, cardKey,
-    enrolCards, grade, dueCards, today, noteReviewed,
+    enrolCards, syncCards, grade, dueCards, today, noteReviewed,
     stateOf, isLearned, currentLessonId, pickNext, openLesson, finishLesson, rate,
     addNote, notesFor, progress,
   };

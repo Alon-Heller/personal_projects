@@ -486,6 +486,7 @@
     }
     try {
       bank = await CL.lessons.loadBank();
+      model.syncCards(bank.lessons);
     } catch (e) {
       view.innerHTML = `<div class="empty"><p>Couldn't load the lessons.</p><p class="muted small">${esc(e.message)}</p></div>`;
       return;
