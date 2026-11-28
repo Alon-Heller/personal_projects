@@ -328,3 +328,70 @@ button { font: inherit; color: inherit; }
 .demo-link { text-align: center; margin-top: 8px; }
 .demo-link a, .demo-try { color: var(--leaf); font-weight: 600; }
 .demo-link small { color: var(--muted); }
+
+/* ---------- Garden ---------- */
+
+.garden-card {
+  margin-top: 18px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #a9cf8a;
+}
+.garden-svg { display: block; width: 100%; height: auto; }
+.plant-label { font: 600 10px system-ui, -apple-system, sans-serif; fill: #34452c; paint-order: stroke; stroke: rgba(233, 244, 222, 0.9); stroke-width: 3px; stroke-linejoin: round; }
+.plant-label.quiet { fill: #6b7486; }
+
+.sway, .resting { transform-box: fill-box; transform-origin: 50% 100%; }
+.sway { animation: sway 4.5s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+
+.butterfly { animation: flutter-path 5s ease-in-out infinite; }
+.butterfly .wings { transform-box: fill-box; transform-origin: 50% 50%; animation: flap 0.35s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+@keyframes flutter-path { 0%, 100% { translate: 0 0; } 33% { translate: -10px -6px; } 66% { translate: 6px -3px; } }
+
+.birds { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(40px); } }
+.water { animation: shimmer 1.6s ease-in-out infinite alternate; }
+@keyframes shimmer { from { opacity: 0.55; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sway, .butterfly, .butterfly .wings, .birds, .water { animation: none; }
+}
+
+.bar { height: 8px; border-radius: 999px; background: #ece5d3; overflow: hidden; margin-top: 8px; }
+.bar i { display: block; height: 100%; background: var(--leaf); border-radius: 999px; }
+
+.next-feature { margin-top: 12px; }
+.nf-top { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; }
+.nf-have { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+.ms-list, .plant-list, .stone-list { list-style: none; margin: 0; padding: 0; }
+.ms-list { margin-top: 10px; }
+.ms { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.ms-pts { font-weight: 700; min-width: 64px; }
+.ms.next .ms-pts { color: var(--muted); }
+.ms-treat { flex: 1; min-width: 0; }
+.ms-treat.empty { color: var(--muted); font-style: italic; }
+.ms-togo, .ms-done { font-size: 13px; color: var(--muted); }
+.ms-done { color: var(--leaf); font-weight: 600; }
+.btn.small { min-height: 34px; padding: 5px 10px; font-size: 13px; }
+
+.plant-list { padding-top: 4px; padding-bottom: 4px; }
+.plant-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; }
+.plant-row + .plant-row { border-top: 1px solid var(--line); }
+.dot { flex: none; width: 14px; height: 14px; border-radius: 50%; margin-top: 4px; border: 1px solid rgba(0, 0, 0, 0.12); }
+.pr-main { flex: 1; min-width: 0; }
+.pr-top { display: flex; gap: 8px; align-items: center; }
+.pr-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pr-main .bar { height: 6px; margin-top: 6px; }
+.tag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #ece5d3; color: var(--muted); }
+.tag.quiet { background: var(--quiet-soft); color: var(--quiet); }
+.tag.done { background: var(--leaf-soft); color: var(--leaf); }
+
+.stone-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 15px; }
+.stone-row + .stone-row { border-top: 1px solid var(--line); }
+
+.toast-sub { display: block; font-size: 13px; color: #f3dc8a; margin-top: 3px; }

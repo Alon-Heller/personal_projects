@@ -21,7 +21,7 @@
     const tab = currentTab();
     document.querySelectorAll('.tabs [data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
     if (tab === 'today') renderToday();
-    else if (tab === 'garden') renderPlaceholder('Garden', '🌱', 'Your garden will grow here from the points you earn.');
+    else if (tab === 'garden') renderGarden();
     else renderPlaceholder('Setup', '🛠️', 'Adding and editing rhythms and dragons comes in a later step.');
     renderDemoBanner();
   }
@@ -46,6 +46,104 @@
     );
   }
 
+  function pointsChip(pts) {
+    return `<a href="#garden" class="points" aria-label="${pts.total} points">
+      <span class="points-num">🌱 ${pts.total}</span>
+      <span class="points-today">${pts.today ? `+${pts.today} today` : 'points'}</span>
+    </a>`;
+  }
+
+  // ---------- Garden ----------
+
+  function renderGarden() {
+    const G = HG.garden;
+    const now = new Date();
+    const snap = G.snapshot(now);
+    const pts = scoring.totals(now);
+    const ms = snap.milestone;
+    const treats = store.list('treats');
+    const treatFor = (m) => treats.find((t) => t.milestone === m);
+    const pct = (a, b) => Math.max(0, Math.min(100, Math.round((a / b) * 100)));
+
+    // Milestones: the last few reached, then the next one.
+    const reachedList = [];
+    for (let i = Math.max(1, ms.reached - 3); i <= ms.reached; i++) reachedList.push(i * ms.every);
+    const treatCell = (m) => {
+      const t = treatFor(m);
+      if (!t || !t.text) return `<span class="ms-treat empty">No treat set</span>`;
+      return `<span class="ms-treat">🎁 ${esc(t.text)}</span>`;
+    };
+    const msRows =
+      reachedList
+        .map((m) => {
+          const t = treatFor(m);
+          const action = t && t.text
+            ? t.enjoyedAt ? `<span class="ms-done">✓ enjoyed</span>` : `<button class="btn small" data-enjoy="${esc(t.id)}">Enjoyed it</button>`
+            : '';
+          return `<li class="ms reached"><span class="ms-pts">🏁 ${m}</span>${treatCell(m)}${action}</li>`;
+        })
+        .join('') +
+      `<li class="ms next"><span class="ms-pts">${ms.next}</span>${treatCell(ms.next)}<span class="ms-togo">${ms.next - snap.total} to go</span></li>`;
+
+    const nf = snap.nextFeature;
+    const prevAt = nf ? (G.FEATURES[G.FEATURES.indexOf(nf) - 1]?.at || 0) : 0;
+
+    const plantRows = snap.plants
+      .map((p) => {
+        const st = p.stage;
+        const lo = G.STAGES[st.index].at;
+        const bar = st.next ? pct(p.points - lo, st.next.at - lo) : 100;
+        const tag = p.archived ? `<span class="tag">archived</span>` : p.quiet ? `<span class="tag quiet">resting</span>` : p.doneToday ? `<span class="tag done">tended today</span>` : '';
+        return `<li class="plant-row">
+          <span class="dot" style="background:${G.KIND_COLOR[p.kind]}"></span>
+          <div class="pr-main">
+            <div class="pr-top"><b>${esc(p.rhythm.name)}</b>${tag}</div>
+            <div class="pr-sub">${st.name} · ${p.points} pts${st.next ? ` · ${st.toNext} to ${st.next.name}` : ' · fully grown'}</div>
+            <div class="bar"><i style="width:${bar}%"></i></div>
+          </div>
+        </li>`;
+      })
+      .join('');
+
+    const stoneRows = snap.stones
+      .map((d) => `<li class="stone-row"><span>🪨 ${esc(d.name)}</span><span class="muted">+${d.bounty || 0}</span></li>`)
+      .join('');
+
+    view.innerHTML = `
+      <header class="top top-row">
+        <div><h1>Garden</h1><p class="sub">Grows from every point you earn</p></div>
+        ${pointsChip(pts)}
+      </header>
+
+      <div class="garden-card">${G.renderScene(snap)}</div>
+
+      <div class="card next-feature">
+        ${nf
+          ? `<div class="nf-top"><span>Next in your garden: <b>${esc(nf.name)}</b></span><span class="muted">${nf.at - snap.total} to go</span></div>
+             <div class="bar"><i style="width:${pct(snap.total - prevAt, nf.at - prevAt)}%"></i></div>`
+          : `<div>Every garden feature is unlocked. More to come.</div>`}
+        ${snap.unlockedList.length ? `<div class="nf-have">Unlocked: ${snap.unlockedList.map((f) => esc(f.name)).join(', ')}</div>` : ''}
+      </div>
+
+      <section>
+        <h2 class="sec">Milestones &amp; treats</h2>
+        <div class="card">
+          <div class="nf-top"><span>Every ${ms.every} points is a milestone</span><span class="muted">${ms.into} / ${ms.every}</span></div>
+          <div class="bar"><i style="width:${pct(ms.into, ms.every)}%"></i></div>
+          <ul class="ms-list">${msRows}</ul>
+          <p class="hint">Add your own real-life treats to milestones in Setup.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">Plants</h2>
+        ${plantRows ? `<ul class="plant-list card">${plantRows}</ul>` : `<p class="empty">No plants yet.</p>`}
+      </section>
+
+      ${stoneRows ? `<section><h2 class="sec">Dragon stones</h2><ul class="stone-list card">${stoneRows}</ul></section>` : ''}
+    `;
+  }
+
   // ---------- Today ----------
 
   const STATUS_LABEL = { on: 'on rhythm', due: 'due', quiet: 'quiet', new: 'not started' };
@@ -68,10 +166,7 @@
           <h1>Today</h1>
           <p class="sub">${esc(dateText)}</p>
         </div>
-        <a href="#garden" class="points" id="points" aria-label="${pts.total} points">
-          <span class="points-num">🌱 ${pts.total}</span>
-          <span class="points-today">${pts.today ? `+${pts.today} today` : 'points'}</span>
-        </a>
+        ${pointsChip(pts)}
       </header>
 
       <section>
@@ -160,6 +255,14 @@
   view.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
+    const before = scoring.totals().total;
+
+    if (btn.dataset.enjoy) {
+      store.update('treats', btn.dataset.enjoy, { enjoyedAt: HG.nowIso() });
+      render();
+      toast('Enjoy it! 🎁');
+      return;
+    }
 
     if (btn.dataset.demoSwitch) {
       HG.setDemoMode(btn.dataset.demoSwitch === 'on');
@@ -193,7 +296,7 @@
       toast(
         p.comeback && firstEver ? `First “${r.name}” · +${p.total}`
           : p.comeback ? `Welcome back to “${r.name}” · +${p.total}`
-          : `Logged “${r.name}” · +${p.total}`, () => store.remove('logs', log.id));
+          : `Logged “${r.name}” · +${p.total}`, () => store.remove('logs', log.id), celebration(before));
     }
 
     if (btn.dataset.stepDone) {
@@ -203,7 +306,7 @@
       store.update('steps', s.id, { doneAt: HG.nowIso(), points: pts });
       floatPoints(btn, `+${pts}`);
       render();
-      toast(`Step done · +${pts}`, () => store.update('steps', s.id, { doneAt: null, points: null }));
+      toast(`Step done · +${pts}`, () => store.update('steps', s.id, { doneAt: null, points: null }), celebration(before));
     }
 
     if (btn.dataset.slay) {
@@ -214,7 +317,7 @@
       store.update('dragons', d.id, { slainAt: HG.nowIso(), bounty: b });
       floatPoints(btn, `+${b} bounty!`, true);
       render();
-      toast(`“${d.name}” slain 🗡️ · +${b}`, () => store.update('dragons', d.id, { slainAt: null, bounty: null }));
+      toast(`“${d.name}” slain 🗡️ · +${b}`, () => store.update('dragons', d.id, { slainAt: null, bounty: null }), celebration(before));
     }
   });
 
@@ -234,14 +337,27 @@
     el.addEventListener('animationend', () => el.remove());
   }
 
+  // ---------- Celebrations: new garden features and milestones ----------
+
+  function celebration(before) {
+    const c = HG.garden.crossed(before, scoring.totals().total);
+    const parts = c.features.map((f) => `🌼 New in your garden: ${f.name}`);
+    c.milestones.forEach((m) => {
+      const t = store.list('treats').find((x) => x.milestone === m && x.text);
+      parts.push(`🏁 Milestone ${m}!${t ? ` Treat: ${t.text}` : ''}`);
+    });
+    return parts.join(' · ');
+  }
+
   // ---------- Toast with undo ----------
 
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
 
-  function toast(msg, undo) {
+  function toast(msg, undo, sub = '') {
     clearTimeout(toastTimer);
-    toastEl.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button class="toast-undo">Undo</button>' : ''}`;
+    toastEl.classList.toggle('celebrate', !!sub);
+    toastEl.innerHTML = `<span>${esc(msg)}${sub ? `<small class="toast-sub">${esc(sub)}</small>` : ''}</span>${undo ? '<button class="toast-undo">Undo</button>' : ''}`;
     toastEl.hidden = false;
     requestAnimationFrame(() => toastEl.classList.add('show'));
     const btn = toastEl.querySelector('.toast-undo');
@@ -251,7 +367,7 @@
         hideToast();
         render();
       };
-    toastTimer = setTimeout(hideToast, 5000);
+    toastTimer = setTimeout(hideToast, sub ? 7000 : 5000);
   }
 
   function hideToast() {
