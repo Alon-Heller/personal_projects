@@ -90,13 +90,127 @@
     return id && lessons.some((l) => l.id === id) && !isLearned(id) ? id : null;
   }
 
-  // Which lesson comes next. For now: the first unlearned lesson in bank order
-  // whose prerequisites are learned; if none qualifies, the first unlearned one.
-  // (Steering by focus and ratings plugs in here.)
-  function pickNext(lessons) {
-    const open = lessons.filter((l) => !isLearned(l.id));
+  // ---------- Choosing the next lesson ----------
+  //
+  // 1. A lesson you asked for (imported) and haven't done comes first.
+  // 2. With a focus set: the earliest unlearned lesson in the focus; if it
+  //    builds on a lesson you haven't done, that one comes first.
+  // 3. Otherwise a weighted pick among lessons whose prerequisites are done:
+  //    - bank order: earlier lessons are much more likely (0.7 per place)
+  //    - ratings: units/tags you rated high come up more; never below half
+  //    - stretch: not twice in a row; boosted if none in the last 5
+  //    - gathering: rare
+  //    - foundations: strongly boosted; the very first lesson is the bank's first
+  // The pick is seeded by the day, the number of lessons learned and the
+  // lessons passed over, so it's stable while you look at it and changes
+  // after you finish a lesson.
+
+  const lessonMatchesFocus = (l, f) =>
+    !!f && (f.kind === 'unit' ? l.unit === f.value : f.value === 'stretch' ? l.stretch : f.value === 'gathering' ? l.gathering : l.tags.includes(f.value));
+
+  function focus() {
+    return store.settings().focus || null;
+  }
+
+  function setFocus(f) {
+    store.updateSettings({ focus: f ? { kind: f.kind, value: f.value, setAt: CL.nowIso() } : null });
+  }
+
+  // Ratings → a multiplier per unit and per tag, from 0.5 (all 1s) to 1.6 (all 4s).
+  function affinities(lessons) {
+    const sums = {};
+    const add = (key, r) => ((sums[key] = sums[key] || [0, 0]), (sums[key][0] += r), sums[key][1]++);
+    lessons.forEach((l) => {
+      const r = (stateOf(l.id) || {}).rating;
+      if (!r) return;
+      add('unit:' + l.unit, r);
+      l.tags.forEach((t) => add('tag:' + t, r));
+    });
+    const mult = {};
+    for (const [k, [s, n]] of Object.entries(sums)) {
+      // Pull the average toward neutral (2.5) when there are few ratings.
+      const avg = (s + 2.5 * 2) / (n + 2);
+      mult[k] = Math.min(1.6, Math.max(0.5, 1 + 0.4 * (avg - 2.5)));
+    }
+    return mult;
+  }
+
+  function weightOf(l, rank, mult, recent) {
+    let w = Math.pow(0.7, rank);
+    const keys = ['unit:' + l.unit, ...l.tags.map((t) => 'tag:' + t)];
+    const ms = keys.map((k) => mult[k]).filter(Boolean);
+    if (ms.length) w *= ms.reduce((a, b) => a + b, 0) / ms.length;
+    if (l.stretch) {
+      if (recent[0] && recent[0].stretch) w *= 0.1;
+      else if (!recent.slice(0, 5).some((r) => r.stretch)) w *= 2;
+    }
+    if (l.gathering) w *= 0.25;
+    if (l.unit === 'foundations') w *= 5; // the basis for everything else: early
+    return w;
+  }
+
+  // Small seeded random number generator (mulberry32), so picks are stable.
+  function seeded(str) {
+    let h = 1779033703;
+    for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 3432918353), (h = (h << 13) | (h >>> 19));
+    return () => {
+      h = (h + 0x6d2b79f5) | 0;
+      let t = Math.imul(h ^ (h >>> 15), 1 | h);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // First unlearned prerequisite, depth-first, so a focus never skips foundations.
+  function firstUnmet(l, byId, seen = new Set()) {
+    if (seen.has(l.id)) return null;
+    seen.add(l.id);
+    for (const r of l.requires) {
+      const req = byId[r];
+      if (req && !isLearned(req.id)) return firstUnmet(req, byId, seen) || req;
+    }
+    return null;
+  }
+
+  // `exclude`: lesson ids passed over with "Something else". Returns null when
+  // nothing suitable is left (the caller then stops offering an alternative).
+  function pickNext(lessons, { exclude = [] } = {}) {
+    const skipped = new Set(exclude);
+    const open = lessons.filter((l) => !isLearned(l.id) && !skipped.has(l.id));
     if (!open.length) return null;
-    return open.find((l) => l.requires.every(isLearned)) || open[0];
+
+    const asked = open.filter((l) => l.source === 'user');
+    if (asked.length) return asked[0];
+
+    const byId = Object.fromEntries(lessons.map((l) => [l.id, l]));
+    const f = focus();
+    if (f) {
+      const inFocus = open.filter((l) => lessonMatchesFocus(l, f));
+      if (inFocus.length) {
+        for (const l of inFocus) {
+          const pre = firstUnmet(l, byId);
+          if (!pre) return l;
+          if (!skipped.has(pre.id)) return pre;
+        }
+      }
+    }
+
+    const ready = open.filter((l) => l.requires.every((r) => !byId[r] || isLearned(r)));
+    // Only fall back to lessons with unmet prerequisites if nothing was passed over.
+    const pool = ready.length ? ready : skipped.size ? [] : open;
+    if (!pool.length) return null;
+    const mult = affinities(lessons);
+    const recent = lessons
+      .map((l) => ({ l, at: (stateOf(l.id) || {}).learnedAt }))
+      .filter((x) => x.at)
+      .sort((a, b) => b.at.localeCompare(a.at))
+      .map((x) => x.l);
+    if (!recent.length && !skipped.size) return pool[0]; // the very first lesson: start at the start
+    const weights = pool.map((l, rank) => weightOf(l, rank, mult, recent));
+    const rand = seeded(`${CL.dayKey()}|${recent.length}|${[...skipped].join(',')}`);
+    let x = rand() * weights.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < pool.length; i++) if ((x -= weights[i]) <= 0) return pool[i];
+    return pool[pool.length - 1];
   }
 
   function openLesson(lesson) {
@@ -138,6 +252,7 @@
     INTERVALS, REVIEW_BATCH, cardKey,
     enrolCards, syncCards, grade, dueCards, today, noteReviewed,
     stateOf, isLearned, currentLessonId, pickNext, openLesson, finishLesson, rate,
+    focus, setFocus, lessonMatchesFocus, affinities,
     addNote, notesFor, progress,
   };
 })();

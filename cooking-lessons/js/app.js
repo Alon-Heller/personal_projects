@@ -19,13 +19,14 @@
     pos: 0, // index of the card being shown
     reviewOpen: true, // false once the user is done reviewing for now
     justFinished: null, // lesson id finished in this visit, for the "learned" note
+    skipped: [], // lesson ids passed over with "Something else" since the last start/finish
     tryOpen: null, // lesson id whose note box is open
   };
 
   function resetSessionIfNewDay() {
     const d = CL.dayKey();
     if (session.day === d) return;
-    Object.assign(session, { day: d, queue: [], pos: 0, reviewOpen: true, justFinished: null, tryOpen: null });
+    Object.assign(session, { day: d, queue: [], pos: 0, reviewOpen: true, justFinished: null, tryOpen: null, skipped: [] });
     startReviewRound();
   }
 
@@ -51,7 +52,7 @@
     else if (r.tab === 'library') renderLibrary();
     else if (r.tab === 'today') renderToday();
     else if (r.tab === 'notebook') renderNotebook();
-    else renderPlaceholder('Steer', 'Focus, asking a question, and backup come in the next step.');
+    else renderSteer();
     window.scrollTo(0, keepScroll ? y : 0);
   }
 
@@ -133,22 +134,122 @@
         </section>`;
     }
 
-    const next = model.pickNext(bank.lessons);
+    let next = model.pickNext(bank.lessons, { exclude: session.skipped });
+    if (!next && session.skipped.length) { session.skipped = []; next = model.pickNext(bank.lessons); }
+    const hasOther = next && !!model.pickNext(bank.lessons, { exclude: [...session.skipped, next.id] });
     if (!next) {
-      return html + `<section class="today-block quiet"><p>You've been through every lesson in the bank. 🎉 You can re-read any of them in the Library, and soon ask for new ones in Steer.</p></section>`;
+      return html + `<section class="today-block quiet"><p>You've been through every lesson in the bank. 🎉 Re-read any of them in the Library, or <a href="#steer">ask a question</a> to get a new one.</p></section>`;
     }
     const learnedToday = model.today().lessons.some(model.isLearned);
+    const f = model.focus();
+    const focusNote = f && model.lessonMatchesFocus(next, f)
+      ? `<p class="focus-note small">Focus: ${esc(focusLabel(f))}</p>`
+      : f
+        ? `<p class="focus-note small">${bank.lessons.some((l) => model.lessonMatchesFocus(l, f) && !model.isLearned(l.id)) ? `Builds toward your focus (${esc(focusLabel(f))})` : `You've done every ${esc(focusLabel(f))} lesson. <a href="#steer">Pick a new focus?</a>`}</p>`
+        : '';
     return (
       html +
       `<section class="today-block teaser">
-        <p class="kicker">${learnedToday ? 'One more?' : 'Today’s lesson'} · ${esc(unitTitle(next.unit))} · ${CL.readMinutes(next)} min ${flagChips(next)}</p>
+        <p class="kicker">${next.source === 'user' ? 'You asked' : learnedToday ? 'One more?' : 'Today’s lesson'} · ${esc(unitTitle(next.unit))} · ${CL.readMinutes(next)} min ${flagChips(next)}</p>
         <h2 class="teaser-title">${esc(next.title)}</h2>
+        ${focusNote}
         <div class="teaser-actions">
           <button class="btn primary" data-act="start" data-lesson="${esc(next.id)}">Start</button>
           <button class="link" data-act="know" data-lesson="${esc(next.id)}">I already know this</button>
+          ${hasOther ? `<button class="link" data-act="skip" data-lesson="${esc(next.id)}">Something else</button>` : ''}
         </div>
       </section>`
     );
+  }
+
+  function focusLabel(f) {
+    return f.kind === 'unit' ? unitTitle(f.value) : f.value;
+  }
+
+  // ---------- Steer ----------
+
+  // Tags worth offering as a focus: used by at least 3 lessons, not just a
+  // unit's name again, and not so broad (over half the bank) that focusing
+  // on it would change nothing.
+  function focusTags() {
+    const count = {};
+    bank.lessons.forEach((l) => l.tags.forEach((t) => (count[t] = (count[t] || 0) + 1)));
+    const unitIds = new Set(bank.units.map((u) => u.id));
+    const tags = Object.keys(count).filter((t) => count[t] >= 3 && count[t] <= bank.lessons.length / 2 && !unitIds.has(t)).sort();
+    if (bank.lessons.some((l) => l.stretch)) tags.push('stretch');
+    return tags;
+  }
+
+  function renderSteer() {
+    const f = model.focus();
+    const left = (match) => bank.lessons.filter((l) => match(l) && !model.isLearned(l.id)).length;
+    const chip = (kind, value, label, n) => {
+      const on = f && f.kind === kind && f.value === value;
+      return `<button class="fchip ${on ? 'on' : ''}" data-act="focus" data-kind="${kind}" data-value="${esc(value)}" ${n === 0 && !on ? 'disabled' : ''}>${esc(label)}<span>${n}</span></button>`;
+    };
+    const mult = model.affinities(bank.lessons);
+    const leaning = Object.entries(mult).filter(([k]) => k.startsWith('unit:') || k.startsWith('tag:'));
+    const up = leaning.filter(([, m]) => m >= 1.15).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => k.split(':')[1]);
+    const down = leaning.filter(([, m]) => m <= 0.85).sort((a, b) => a[1] - b[1]).slice(0, 5).map(([k]) => k.split(':')[1]);
+    const name = (x) => (bank.units.some((u) => u.id === x) ? unitTitle(x) : x);
+    const asked = bank.lessons.filter((l) => l.source === 'user');
+
+    view.innerHTML = `
+      <header class="top">
+        <h1>Steer</h1>
+        <p class="sub">Point the lessons somewhere, ask for a new one, or back up your data.</p>
+      </header>
+
+      <section class="steer-block">
+        <h2>Focus</h2>
+        <p class="muted small">${f ? `Lessons now come from <strong>${esc(focusLabel(f))}</strong>, plus anything they build on. ` : 'No focus: lessons mix broadly, leaning toward what you rate highly. '}Numbers show lessons left.</p>
+        ${f ? `<p><button class="btn" data-act="focus-clear">Clear focus, mix broadly</button></p>` : ''}
+        <h3 class="small-head">Units</h3>
+        <div class="fchips">${bank.units.map((u) => chip('unit', u.id, u.title, left((l) => l.unit === u.id))).join('')}</div>
+        <h3 class="small-head">Topics</h3>
+        <div class="fchips">${focusTags().map((t) => chip('tag', t, t, left((l) => model.lessonMatchesFocus(l, { kind: 'tag', value: t })))).join('')}</div>
+        ${up.length || down.length
+          ? `<p class="muted small leaning">From your ratings: ${up.length ? `more <strong>${up.map(name).map(esc).join(', ')}</strong>` : ''}${up.length && down.length ? '; ' : ''}${down.length ? `a little less ${down.map(name).map(esc).join(', ')} (never none)` : ''}.</p>`
+          : `<p class="muted small leaning">Rate lessons 1–4 and the mix will lean toward what lands for you.</p>`}
+      </section>
+
+      <section class="steer-block">
+        <h2>Ask a question</h2>
+        <p class="muted small">Get a lesson written for a question of yours, in the same format as the rest. Three steps:</p>
+        <ol class="ask-steps">
+          <li>
+            <label for="ask-q">Your question</label>
+            <textarea id="ask-q" rows="2" placeholder="e.g. Why does my lentil soup taste flat even when it's salted?">${esc(session.askQ || '')}</textarea>
+            <button class="btn primary" data-act="ask-copy">Copy prompt</button>
+            <span class="ask-status small" role="status">${esc(session.askStatus || '')}</span>
+            ${session.askPrompt ? `<details class="prompt-preview"><summary class="small">Show the prompt (if copying didn't work)</summary><textarea readonly rows="8">${esc(session.askPrompt)}</textarea></details>` : ''}
+          </li>
+          <li>Paste it into the Claude app and send it.</li>
+          <li>
+            <label for="ask-a">Paste Claude's whole reply here</label>
+            <textarea id="ask-a" rows="5" placeholder="Paste the reply, including the code block">${esc(session.askReply || '')}</textarea>
+            <button class="btn" data-act="ask-import">Add lesson</button>
+            ${session.askError ? `<div class="ask-error"><p>${esc(session.askError.error)}</p>${session.askError.details ? `<ul>${session.askError.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+            ${session.askAdded ? `<div class="ask-ok"><p>✓ Added <strong>${esc(session.askAdded.title)}</strong>. It's next on Today.</p><a class="btn primary" href="#today">Go to Today</a></div>` : ''}
+          </li>
+        </ol>
+        ${asked.length ? `<p class="muted small">Your asked lessons: ${asked.map((l) => `<a href="#lesson/${encodeURIComponent(l.id)}">${esc(l.title)}</a>`).join(' · ')}</p>` : ''}
+      </section>
+
+      <section class="steer-block">
+        <h2>Backup</h2>
+        <p class="muted small">Everything you do here lives only in this browser. Export a backup now and then, or to move to another device.</p>
+        <div class="backup-actions">
+          <button class="btn" data-act="export">Export backup</button>
+          <label class="btn file-btn">Import backup<input type="file" accept="application/json,.json" data-act-change="import" hidden></label>
+        </div>
+        ${session.backupMsg ? `<p class="small ${session.backupMsg.ok ? 'ok-text' : 'err-text'}">${esc(session.backupMsg.text)}</p>` : ''}
+      </section>`;
+  }
+
+  async function reloadBank() {
+    bank = await CL.lessons.loadBank();
+    model.syncCards(bank.lessons);
   }
 
   // ---------- Library ----------
@@ -235,6 +336,7 @@
         ${st.learnedAt
           ? `<p class="muted small">${st.knewIt ? 'Marked as known' : 'Learned'} ${new Date(st.learnedAt).toLocaleDateString()}.</p>`
           : `<button class="btn" data-act="finish" data-lesson="${esc(l.id)}">Mark as learned</button> <button class="link" data-act="know" data-lesson="${esc(l.id)}">I already know this</button>`}
+        ${l.source === 'user' ? `<button class="link danger" data-act="remove-asked" data-lesson="${esc(l.id)}">Remove this asked lesson</button>` : ''}
       </div>`;
   }
 
@@ -418,6 +520,7 @@
     if (act === 'start' && lesson) {
       model.openLesson(lesson);
       session.justFinished = null;
+      session.skipped = [];
       render({ keepScroll: true });
       const block = view.querySelector('.lesson-block');
       if (block) block.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -425,6 +528,7 @@
 
     if ((act === 'finish' || act === 'know') && lesson) {
       model.finishLesson(lesson, { known: act === 'know' });
+      session.skipped = [];
       if (route().tab === 'today' && !route().lessonId) session.justFinished = lesson.id;
       render({ keepScroll: route().tab !== 'today' });
     }
@@ -443,7 +547,88 @@
       if (input) input.focus();
     }
     if (act === 'cancel-note') { session.tryOpen = null; render({ keepScroll: true }); }
+
+    // --- Steering ---
+    if (act === 'skip' && lesson) { session.skipped.push(lesson.id); render({ keepScroll: true }); }
+
+    if (act === 'focus') {
+      model.setFocus({ kind: btn.dataset.kind, value: btn.dataset.value });
+      session.skipped = [];
+      render({ keepScroll: true });
+    }
+    if (act === 'focus-clear') { model.setFocus(null); session.skipped = []; render({ keepScroll: true }); }
+
+    if (act === 'ask-copy') askCopy();
+    if (act === 'ask-import') askImport();
+
+    if (act === 'export') exportBackup();
+
+    if (act === 'remove-asked' && lesson) {
+      if (!confirm(`Remove “${lesson.title}”? Your notes on it stay in the Notebook.`)) return;
+      CL.ask.removeAsked(lesson.id);
+      reloadBank().then(() => { location.hash = '#library'; render(); });
+    }
   });
+
+  // Keep typed text across re-renders on the Steer screen.
+  view.addEventListener('input', (e) => {
+    if (e.target.id === 'ask-q') session.askQ = e.target.value;
+    if (e.target.id === 'ask-a') session.askReply = e.target.value;
+  });
+
+  view.addEventListener('change', (e) => {
+    if (e.target.dataset.actChange === 'import') importBackup(e.target.files[0]);
+  });
+
+  async function askCopy() {
+    const q = (session.askQ || '').trim();
+    if (!q) { session.askStatus = 'Type a question first.'; return render({ keepScroll: true }); }
+    session.askPrompt = await CL.ask.buildPrompt(q, bank);
+    try {
+      await navigator.clipboard.writeText(session.askPrompt);
+      session.askStatus = 'Copied. Now paste it into the Claude app.';
+    } catch (_) {
+      session.askStatus = "Couldn't copy automatically. Open “Show the prompt” below and copy it by hand.";
+    }
+    render({ keepScroll: true });
+  }
+
+  async function askImport() {
+    session.askAdded = null;
+    const res = CL.lessons.parsePasted(session.askReply, { unitIds: bank.units.map((u) => u.id) });
+    if (res.error) { session.askError = res; return render({ keepScroll: true }); }
+    session.askError = null;
+    const saved = CL.ask.saveAsked(res.lesson, new Set(bank.lessons.map((l) => l.id)));
+    await reloadBank();
+    Object.assign(session, { askAdded: saved, askQ: '', askReply: '', askPrompt: null, askStatus: '', skipped: [] });
+    render({ keepScroll: true });
+  }
+
+  function exportBackup() {
+    const blob = new Blob([store.exportJSON()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `cooking-lessons-backup-${CL.dayKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    session.backupMsg = { ok: true, text: 'Backup downloaded.' };
+    render({ keepScroll: true });
+  }
+
+  async function importBackup(file) {
+    if (!file) return;
+    if (!confirm('Replace everything in this browser with the backup? Your current progress and notes here will be overwritten.')) return;
+    try {
+      store.importJSON(await file.text());
+      await reloadBank();
+      session.backupMsg = { ok: true, text: 'Backup restored.' };
+    } catch (e) {
+      session.backupMsg = { ok: false, text: `That file couldn't be restored: ${e.message}` };
+    }
+    render({ keepScroll: true });
+  }
 
   view.addEventListener('submit', (e) => {
     const form = e.target.closest('.note-form');
